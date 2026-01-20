@@ -1,0 +1,18 @@
+
+{
+  "short_name": "Леди Баг",
+  "name": "Звонок Леди Баг",
+  "icons": [
+    {
+      "src": "imeg/1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#e11d48",
+  "background_color": "#ffffff",
+  "orientation": "portrait"
+}
