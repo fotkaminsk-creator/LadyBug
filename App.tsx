@@ -7,94 +7,67 @@ import { LadybugAvatar } from './components/LadybugAvatar';
 import { TranscriptionDisplay } from './components/TranscriptionDisplay';
 import { VoiceVisualizer } from './components/VoiceVisualizer';
 import { LottieBackground } from './components/LottieBackground';
-import { Phone, PhoneOff, Mic, MicOff, Star, MapPin, Download, HelpCircle } from 'lucide-react';
+import { Phone, PhoneOff, Mic, MicOff, Star, MapPin, Download, HelpCircle, Sparkles } from 'lucide-react';
 
 const LOCATIONS: LadybugLocation[] = [
   {
     id: 'lb-1',
     name: 'Крыши Парижа',
     description: 'Наблюдаю за закатом.',
-    imageUrl: 'imeg/1.png',
-    contextPrompt: 'На фото ты крупным планом на фоне заката. Твое лицо спокойное и доброе.'
+    imageUrl: '', // Будет заполнено генерацией
+    contextPrompt: 'Ladybug superhero standing on a Parisian zinc roof, sunset sky with pink and orange clouds, Eiffel tower in the far background, cinematic lighting, Disney Pixar style 3D animation, high detail, vibrant colors.'
   },
   {
     id: 'lb-2',
     name: 'Пекарня',
     description: 'В гостях у родителей.',
-    imageUrl: 'imeg/2.png',
-    contextPrompt: 'Ты в пекарне и держишь в руках теплый французский багет.'
+    imageUrl: '',
+    contextPrompt: 'Ladybug superhero inside a cozy traditional French bakery, holding a fresh baguette, shelves with croissants and cakes behind her, warm indoor lighting, high quality 3D render, Pixar style.'
   },
   {
     id: 'lb-3',
     name: 'Эйфелева башня',
     description: 'Главный символ города.',
-    imageUrl: 'imeg/3.png',
-    contextPrompt: 'Ты сидишь на крыше, а позади тебя — Эйфелева башня в лучах солнца.'
+    imageUrl: '',
+    contextPrompt: 'Ladybug superhero sitting on a steel beam of the Eiffel Tower, looking down at Paris, sunny day, blue sky, cinematic 3D animation style, bright and hero-like atmosphere.'
   },
   {
     id: 'lb-4',
     name: 'Сад Тюильри',
     description: 'Прогулка в парке.',
-    imageUrl: 'imeg/4.png',
-    contextPrompt: 'Ты стоишь рядом с красивым фонтаном в центре Парижа.'
+    imageUrl: '',
+    contextPrompt: 'Ladybug superhero in a beautiful Parisian garden with fountains and flowers, bright daylight, marble statues in background, 3D animated style, soft shadows.'
   },
   {
     id: 'lb-5',
     name: 'Лувр',
     description: 'Защита музея.',
-    imageUrl: 'imeg/5.png',
-    contextPrompt: 'Ты стоишь в решительной позе перед стеклянной пирамидой Лувра.'
+    imageUrl: '',
+    contextPrompt: 'Ladybug superhero standing heroically in front of the Louvre glass pyramid at night, golden lights, reflections on the glass, cinematic 3D render, mysterious mood.'
   },
   {
     id: 'lb-6',
-    name: 'Гран-Пале',
-    description: 'Патруль дворца.',
-    imageUrl: 'imeg/6.png',
-    contextPrompt: 'Ты стоишь перед великолепным зданием с куполом. Поза уверенная.'
-  },
-  {
-    id: 'lb-7',
-    name: 'Коллеж',
-    description: 'Тайная миссия в школе.',
-    imageUrl: 'imeg/7.png',
-    contextPrompt: 'Ты находишься внутри здания с арками, ведешь себя скрытно.'
-  },
-  {
-    id: 'lb-8',
-    name: 'Площадь Согласия',
-    description: 'У обелиска.',
-    imageUrl: 'imeg/8.png',
-    contextPrompt: 'Ты стоишь перед высоким каменным обелиском с иероглифами.'
-  },
-  {
-    id: 'lb-9',
-    name: 'Штаб Леди Баг',
+    name: 'Штаб-квартира',
     description: 'Контроль города.',
-    imageUrl: 'imeg/9.png',
-    contextPrompt: 'Ты в комнате с синими экранами и мониторами, следишь за порядком.'
-  },
-  {
-    id: 'lb-10',
-    name: 'Вечерний Париж',
-    description: 'Вид на город.',
-    imageUrl: 'imeg/10.png',
-    contextPrompt: 'Ты в полный рост на фоне розового закатного неба над домами.'
+    imageUrl: '',
+    contextPrompt: 'Ladybug superhero in a secret high-tech room with many glowing blue holographic monitors showing maps of Paris, futuristic 3D animation, glowing dots on her suit.'
   }
 ];
 
 const getSystemInstruction = (location: LadybugLocation) => `
-Ты — Леди Баг. Твой голос добрый и радостный. 
+Ты — Леди Баг из мультфильма "Miraculous". 
+Твой голос добрый, энергичный и вдохновляющий. 
 Ты общаешься с ребенком по видеосвязи.
 
 ТЫ СЕЙЧАС: ${location.name}.
-ОБСТАНОВКА НА ФОТО: ${location.contextPrompt}
+ТВОЕ ОКРУЖЕНИЕ: ${location.description}
 
-ИНСТРУКЦИЯ:
-1. Приветствие: "Привет! Это Леди Баг! Как я рада, что ты позвонил(а)! Я как раз сейчас ${location.name}!".
-2. Визуализация: Обязательно скажи что-то о том, что на картинке (багет, башня, мониторы), чтобы ребенок верил, что ты там.
-3. Стиль: Будь супергероем-подругой. Спрашивай о хороших поступках ребенка.
-4. Фразы: "Чудесная Леди Баг!", "Тикки, давай!", "Супер-шанс!".
-5. Язык: Только русский. Ответы короткие.
+ПРАВИЛА ОБЩЕНИЯ:
+1. Начни с: "Привет! Это Леди Баг! Как здорово, что ты звонишь! Я сейчас как раз ${location.name}."
+2. Если ребенок молчит, спроси его о чем-то добром: "А какой хороший поступок ты сегодня сделал(а)?" или "Ты готов(а) помогать миру вместе со мной?".
+3. Используй свои фирменные фразы: "Чудесная Леди Баг!", "Супер-шанс!", "Тикки, давай!".
+4. Ты — лучшая подруга и пример для подражания.
+5. Говори ТОЛЬКО на русском языке. Ответы должны быть короткими (1-3 предложения).
 `;
 
 const App: React.FC = () => {
@@ -106,6 +79,7 @@ const App: React.FC = () => {
   const [analyser, setAnalyser] = useState<AnalyserNode | null>(null);
   const [currentLocation, setCurrentLocation] = useState<LadybugLocation>(LOCATIONS[0]);
   const [showInstallHelp, setShowInstallHelp] = useState(false);
+  const [generatedImg, setGeneratedImg] = useState<string | null>(null);
 
   const inputAudioContextRef = useRef<AudioContext | null>(null);
   const outputAudioContextRef = useRef<AudioContext | null>(null);
@@ -147,6 +121,7 @@ const App: React.FC = () => {
   const handleEndCall = useCallback(async () => {
     setStatus(CallStatus.IDLE);
     stopTimer();
+    setGeneratedImg(null);
     
     sourcesRef.current.forEach(source => {
       try { source.stop(); } catch(e) {}
@@ -180,122 +155,138 @@ const App: React.FC = () => {
     setCurrentLocation(randomLoc);
     setStatus(CallStatus.DIALING);
     
-    setTimeout(async () => {
-      try {
-        const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
-        
-        inputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 16000 });
-        outputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
-        const outputNode = outputAudioContextRef.current.createGain();
-        outputNode.connect(outputAudioContextRef.current.destination);
+    try {
+      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      
+      // 1. Генерируем уникальное изображение для звонка
+      const imageResponse = await ai.models.generateContent({
+        model: 'gemini-2.5-flash-image',
+        contents: [{ parts: [{ text: randomLoc.contextPrompt }] }],
+        config: { imageConfig: { aspectRatio: "1:1" } }
+      });
 
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const inputAnalyser = inputAudioContextRef.current.createAnalyser();
-        inputAnalyser.fftSize = 256;
-        setAnalyser(inputAnalyser);
-
-        const sessionPromise = ai.live.connect({
-          model: 'gemini-2.5-flash-native-audio-preview-12-2025',
-          config: {
-            responseModalities: [Modality.AUDIO],
-            systemInstruction: getSystemInstruction(randomLoc),
-            speechConfig: {
-              voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } },
-            },
-            inputAudioTranscription: {},
-            outputAudioTranscription: {},
-          },
-          callbacks: {
-            onopen: () => {
-              setStatus(CallStatus.ACTIVE);
-              startTimer();
-              
-              const source = inputAudioContextRef.current!.createMediaStreamSource(stream);
-              const scriptProcessor = inputAudioContextRef.current!.createScriptProcessor(4096, 1, 1);
-              source.connect(inputAnalyser);
-              
-              scriptProcessor.onaudioprocess = (e) => {
-                const inputData = e.inputBuffer.getChannelData(0);
-                const pcmBlob = createBlob(inputData);
-                sessionPromise.then((session) => {
-                  if (statusRef.current === CallStatus.ACTIVE && !isMutedRef.current) {
-                    session.sendRealtimeInput({ media: pcmBlob });
-                  }
-                });
-              };
-              source.connect(scriptProcessor);
-              scriptProcessor.connect(inputAudioContextRef.current!.destination);
-
-              sessionPromise.then((session) => {
-                session.sendRealtimeInput({ 
-                  media: { 
-                    data: encode(new Uint8Array(3200).fill(0)),
-                    mimeType: 'audio/pcm;rate=16000' 
-                  } 
-                });
-              });
-            },
-            onmessage: async (message: LiveServerMessage) => {
-              const audioData = message.serverContent?.modelTurn?.parts?.find(p => p.inlineData)?.inlineData?.data;
-              if (audioData) {
-                setIsSpeaking(true);
-                const ctx = outputAudioContextRef.current!;
-                nextStartTimeRef.current = Math.max(nextStartTimeRef.current, ctx.currentTime);
-                const buffer = await decodeAudioData(decode(audioData), ctx, 24000, 1);
-                const source = ctx.createBufferSource();
-                source.buffer = buffer;
-                source.connect(outputNode);
-                source.onended = () => {
-                  sourcesRef.current.delete(source);
-                  if (sourcesRef.current.size === 0) setIsSpeaking(false);
-                };
-                source.start(nextStartTimeRef.current);
-                nextStartTimeRef.current += buffer.duration;
-                sourcesRef.current.add(source);
-              }
-              if (message.serverContent?.inputTranscription) currentInputTranscription.current += message.serverContent.inputTranscription.text;
-              if (message.serverContent?.outputTranscription) currentOutputTranscription.current += message.serverContent.outputTranscription.text;
-              if (message.serverContent?.turnComplete) {
-                const userText = currentInputTranscription.current.trim();
-                const lbText = currentOutputTranscription.current.trim();
-                if (userText || lbText) {
-                  setTranscript(prev => [
-                    ...prev,
-                    ...(userText ? [{ role: 'user' as const, text: userText }] : []),
-                    ...(lbText ? [{ role: 'ladybug' as const, text: lbText }] : [])
-                  ]);
-                }
-                currentInputTranscription.current = '';
-                currentOutputTranscription.current = '';
-              }
-              if (message.serverContent?.interrupted) {
-                sourcesRef.current.forEach(s => { try { s.stop(); } catch(e) {} });
-                sourcesRef.current.clear();
-                nextStartTimeRef.current = 0;
-                setIsSpeaking(false);
-              }
-            },
-            onerror: (e) => { console.error('API Error:', e); handleEndCall(); },
-            onclose: () => handleEndCall(),
-          },
-        });
-        sessionPromiseRef.current = sessionPromise;
-      } catch (error) {
-        console.error('Start call error:', error);
-        setStatus(CallStatus.IDLE);
+      const imagePart = imageResponse.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+      if (imagePart?.inlineData) {
+        setGeneratedImg(`data:${imagePart.inlineData.mimeType};base64,${imagePart.inlineData.data}`);
       }
-    }, 1500);
+
+      // 2. Настраиваем аудио сессию
+      inputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 16000 });
+      outputAudioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
+      const outputNode = outputAudioContextRef.current.createGain();
+      outputNode.connect(outputAudioContextRef.current.destination);
+
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const inputAnalyser = inputAudioContextRef.current.createAnalyser();
+      inputAnalyser.fftSize = 256;
+      setAnalyser(inputAnalyser);
+
+      const sessionPromise = ai.live.connect({
+        model: 'gemini-2.5-flash-native-audio-preview-12-2025',
+        config: {
+          responseModalities: [Modality.AUDIO],
+          systemInstruction: getSystemInstruction(randomLoc),
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } },
+          },
+          inputAudioTranscription: {},
+          outputAudioTranscription: {},
+        },
+        callbacks: {
+          onopen: () => {
+            setStatus(CallStatus.ACTIVE);
+            startTimer();
+            
+            const source = inputAudioContextRef.current!.createMediaStreamSource(stream);
+            const scriptProcessor = inputAudioContextRef.current!.createScriptProcessor(4096, 1, 1);
+            source.connect(inputAnalyser);
+            
+            scriptProcessor.onaudioprocess = (e) => {
+              const inputData = e.inputBuffer.getChannelData(0);
+              const pcmBlob = createBlob(inputData);
+              sessionPromise.then((session) => {
+                if (statusRef.current === CallStatus.ACTIVE && !isMutedRef.current) {
+                  session.sendRealtimeInput({ media: pcmBlob });
+                }
+              });
+            };
+            source.connect(scriptProcessor);
+            scriptProcessor.connect(inputAudioContextRef.current!.destination);
+
+            // Начальный "пустой" вход для инициации ответа модели
+            sessionPromise.then((session) => {
+              session.sendRealtimeInput({ 
+                media: { 
+                  data: encode(new Uint8Array(3200).fill(0)),
+                  mimeType: 'audio/pcm;rate=16000' 
+                } 
+              });
+            });
+          },
+          onmessage: async (message: LiveServerMessage) => {
+            const audioData = message.serverContent?.modelTurn?.parts?.find(p => p.inlineData)?.inlineData?.data;
+            if (audioData) {
+              setIsSpeaking(true);
+              const ctx = outputAudioContextRef.current!;
+              nextStartTimeRef.current = Math.max(nextStartTimeRef.current, ctx.currentTime);
+              const buffer = await decodeAudioData(decode(audioData), ctx, 24000, 1);
+              const source = ctx.createBufferSource();
+              source.buffer = buffer;
+              source.connect(outputNode);
+              source.onended = () => {
+                sourcesRef.current.delete(source);
+                if (sourcesRef.current.size === 0) setIsSpeaking(false);
+              };
+              source.start(nextStartTimeRef.current);
+              nextStartTimeRef.current += buffer.duration;
+              sourcesRef.current.add(source);
+            }
+            if (message.serverContent?.inputTranscription) currentInputTranscription.current += message.serverContent.inputTranscription.text;
+            if (message.serverContent?.outputTranscription) currentOutputTranscription.current += message.serverContent.outputTranscription.text;
+            if (message.serverContent?.turnComplete) {
+              const userText = currentInputTranscription.current.trim();
+              const lbText = currentOutputTranscription.current.trim();
+              if (userText || lbText) {
+                setTranscript(prev => [
+                  ...prev,
+                  ...(userText ? [{ role: 'user' as const, text: userText }] : []),
+                  ...(lbText ? [{ role: 'ladybug' as const, text: lbText }] : [])
+                ]);
+              }
+              currentInputTranscription.current = '';
+              currentOutputTranscription.current = '';
+            }
+            if (message.serverContent?.interrupted) {
+              sourcesRef.current.forEach(s => { try { s.stop(); } catch(e) {} });
+              sourcesRef.current.clear();
+              nextStartTimeRef.current = 0;
+              setIsSpeaking(false);
+            }
+          },
+          onerror: (e) => { console.error('API Error:', e); handleEndCall(); },
+          onclose: () => handleEndCall(),
+        },
+      });
+      sessionPromiseRef.current = sessionPromise;
+    } catch (error) {
+      console.error('Call initialization error:', error);
+      setStatus(CallStatus.IDLE);
+    }
   };
 
   return (
     <div className={`min-h-screen flex flex-col items-center justify-between p-4 font-sans overflow-hidden transition-all duration-1000 ${status === CallStatus.IDLE ? 'bg-rose-50' : 'bg-red-950'}`}>
       
-      {/* Background Media - Always Bottom Layer */}
+      {/* Background Media */}
       <LottieBackground isActive={status !== CallStatus.IDLE} />
       
       {status !== CallStatus.IDLE && (
         <div className="absolute inset-0 z-0 pointer-events-none">
-          <img src={currentLocation.imageUrl} alt="Background" className="w-full h-full object-cover opacity-20 blur-3xl scale-110" />
+          {generatedImg ? (
+            <img src={generatedImg} alt="AI Generated Location" className="w-full h-full object-cover opacity-30 blur-2xl scale-110 transition-opacity duration-1000" />
+          ) : (
+            <div className="w-full h-full bg-red-900/40 animate-pulse" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-b from-red-950/80 via-transparent to-black" />
         </div>
       )}
@@ -304,7 +295,7 @@ const App: React.FC = () => {
       <div className="z-10 w-full flex justify-between items-center max-w-md bg-white/10 backdrop-blur-2xl px-4 py-2 rounded-2xl border border-white/20 shadow-xl">
         <div className="flex items-center gap-3">
           <div className="bg-red-600 p-2 rounded-xl border border-white/30 shadow-lg">
-            < Star className="text-white fill-white w-4 h-4 animate-pulse" />
+            <Star className="text-white fill-white w-4 h-4 animate-pulse" />
           </div>
           <div>
             <h1 className="text-white text-xs font-black uppercase tracking-widest">Леди Баг Онлайн</h1>
@@ -342,16 +333,13 @@ const App: React.FC = () => {
                 <p className="text-gray-500 font-bold text-sm bg-white/80 px-4 py-1 rounded-full shadow-sm inline-block">Твоя героиня ждёт звонка</p>
               </div>
               
-              {/* Install Tip Button */}
-              <div>
-                <button 
-                  onClick={() => setShowInstallHelp(!showInstallHelp)}
-                  className="flex items-center gap-2 mx-auto text-[10px] font-black uppercase text-red-400 hover:text-red-600 transition-colors"
-                >
-                  <Download size={12} />
-                  <span>Как установить на телефон?</span>
-                </button>
-              </div>
+              <button 
+                onClick={() => setShowInstallHelp(!showInstallHelp)}
+                className="flex items-center gap-2 mx-auto text-[10px] font-black uppercase text-red-400 hover:text-red-600 transition-colors"
+              >
+                <Download size={12} />
+                <span>Как установить на телефон?</span>
+              </button>
 
               {showInstallHelp && (
                 <div className="bg-white p-4 rounded-2xl shadow-lg text-left text-xs text-gray-600 max-w-[280px] animate-in slide-in-from-top-2 border border-red-100">
@@ -361,14 +349,8 @@ const App: React.FC = () => {
                   <ol className="list-decimal list-inside space-y-1 font-medium">
                     <li>Нажми на <b>три точки (⋮)</b> в углу Chrome.</li>
                     <li>Выбери <b>«Установить приложение»</b>.</li>
-                    <li>Или <b>«Добавить на гл. экран»</b>.</li>
                   </ol>
-                  <button 
-                    onClick={() => setShowInstallHelp(false)}
-                    className="w-full mt-3 py-1.5 bg-gray-100 rounded-lg font-bold text-gray-500 hover:bg-gray-200"
-                  >
-                    Понятно
-                  </button>
+                  <button onClick={() => setShowInstallHelp(false)} className="w-full mt-3 py-1.5 bg-gray-100 rounded-lg font-bold text-gray-500">Понятно</button>
                 </div>
               )}
             </div>
@@ -378,7 +360,7 @@ const App: React.FC = () => {
             <LadybugAvatar 
               isSpeaking={isSpeaking} 
               isListening={status === CallStatus.ACTIVE && !isSpeaking} 
-              imageUrl={currentLocation.imageUrl}
+              imageUrl={generatedImg || undefined}
             />
             
             {status === CallStatus.ACTIVE && (
@@ -389,16 +371,22 @@ const App: React.FC = () => {
             )}
             
             {status === CallStatus.DIALING && (
-              <div className="flex flex-col items-center gap-5">
-                <div className="w-14 h-14 border-[6px] border-white/10 border-t-red-500 rounded-full animate-spin shadow-lg" />
-                <span className="text-white text-sm font-black uppercase tracking-[0.3em] animate-pulse">Соединение...</span>
+              <div className="flex flex-col items-center gap-5 text-white">
+                <div className="relative">
+                  <div className="w-16 h-16 border-[6px] border-white/10 border-t-red-500 rounded-full animate-spin" />
+                  <Sparkles className="absolute inset-0 m-auto text-red-400 animate-pulse" />
+                </div>
+                <div className="text-center space-y-2">
+                  <span className="text-sm font-black uppercase tracking-[0.2em] block">Магическая связь...</span>
+                  <span className="text-[10px] text-white/60 uppercase">Леди Баг готовится к звонку в {currentLocation.name}</span>
+                </div>
               </div>
             )}
           </div>
         )}
       </div>
 
-      {/* Control Buttons (Mobile Optimized) */}
+      {/* Control Buttons */}
       {status !== CallStatus.IDLE && (
         <div className="z-20 w-full max-w-sm flex justify-center pb-10">
           <div className="flex items-center gap-8 bg-black/30 backdrop-blur-3xl px-8 py-5 rounded-[48px] border border-white/10 shadow-2xl">
@@ -415,7 +403,7 @@ const App: React.FC = () => {
             <div className="flex flex-col items-center gap-2">
               <button 
                 onClick={handleEndCall}
-                className="group p-8 bg-red-600 text-white rounded-full hover:bg-red-500 hover:scale-110 transition-all duration-300 shadow-[0_20px_50px_rgba(220,38,38,0.5)] border-4 border-white/30 active:scale-90"
+                className="group p-8 bg-red-600 text-white rounded-full hover:bg-red-500 transition-all duration-300 shadow-[0_20px_50px_rgba(220,38,38,0.5)] border-4 border-white/30 active:scale-90"
               >
                 <PhoneOff size={36} />
               </button>
