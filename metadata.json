@@ -1,7 +1,8 @@
 {
-  "name": "Ladybug Video Call Simulator",
-  "description": "A magical experience for kids to call and talk to Ladybug in real-time using Gemini Live AI.",
+  "name": "Spider-Man Video Call Simulator",
+  "description": "A web-swinging experience for kids to call and talk to Spider-Man in real-time using Gemini Live AI.",
   "requestFramePermissions": [
-    "microphone"
+    "microphone",
+    "camera"
   ]
 }

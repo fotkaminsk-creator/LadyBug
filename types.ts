@@ -6,15 +6,28 @@ export enum CallStatus {
   ENDED = 'ENDED'
 }
 
+export type Language = 'ru' | 'en';
+export type Character = 'spiderman' | 'ladybug';
+
 export interface TranscriptionEntry {
-  role: 'user' | 'ladybug';
+  role: 'user' | 'hero';
   text: string;
 }
 
-export interface LadybugLocation {
+export interface HeroLocation {
   id: string;
-  name: string;
-  description: string;
+  name: { ru: string; en: string };
+  description: { ru: string; en: string };
   imageUrl: string;
   contextPrompt: string;
+}
+
+/**
+ * Interface for generated videos as used in VideoShorts component.
+ * Fixes: Module '"../types"' has no exported member 'GeneratedVideo'.
+ */
+export interface GeneratedVideo {
+  id: string;
+  url: string;
+  prompt: string;
 }

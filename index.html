@@ -1,19 +1,17 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Звонок Леди Баг</title>
+  <title>Hero Call</title>
   
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="imeg/1.png">
-  
-  <!-- Настройки для мобильных устройств (Android/iOS) -->
-  <meta name="theme-color" content="#e11d48">
+  <!-- Mobile UI Settings -->
+  <meta name="theme-color" content="#dc2626">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
@@ -24,18 +22,17 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
+    .spidey-pattern {
+      background-color: #1e3a8a;
+      background-image: radial-gradient(circle at 50% 50%, transparent 95%, #ffffff10 100%),
+                        linear-gradient(0deg, transparent 49%, #ffffff05 50%, transparent 51%),
+                        linear-gradient(90deg, transparent 49%, #ffffff05 50%, transparent 51%);
+      background-size: 40px 40px;
+    }
     .ladybug-pattern {
-      background-color: #e11d48;
+      background-color: #dc2626;
       background-image: radial-gradient(#000 20%, transparent 20%);
-      background-position: 0 0, 50px 50px;
-      background-size: 100px 100px;
-    }
-    @keyframes pulse-ring {
-      0% { transform: scale(0.8); opacity: 0.5; }
-      100% { transform: scale(1.5); opacity: 0; }
-    }
-    .pulse-animation {
-      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      background-size: 60px 60px;
     }
     ::-webkit-scrollbar {
       display: none;
@@ -53,15 +50,8 @@
   }
 }
 </script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
-    });
-  }
-</script>
 </head>
-<body class="bg-gray-100">
+<body class="bg-slate-900">
   <div id="root"></div>
 </body>
 </html>

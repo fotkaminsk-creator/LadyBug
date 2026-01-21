@@ -1,8 +1,15 @@
 
 {
-  "short_name": "Леди Баг",
-  "name": "Звонок Леди Баг",
+  "short_name": "SpiderCall",
+  "name": "Spider-Man Video Call Simulator",
+  "description": "Talk to your friendly neighborhood Spider-Man in real-time!",
+  "id": "com.spiderman.call.simulator",
   "icons": [
+    {
+      "src": "imeg/1.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
     {
       "src": "imeg/1.png",
       "sizes": "512x512",
@@ -10,9 +17,19 @@
       "purpose": "any maskable"
     }
   ],
-  "start_url": ".",
+  "start_url": "./index.html",
   "display": "standalone",
-  "theme_color": "#e11d48",
-  "background_color": "#ffffff",
-  "orientation": "portrait"
+  "display_override": ["window-controls-overlay", "minimal-ui"],
+  "theme_color": "#2563eb",
+  "background_color": "#1e3a8a",
+  "orientation": "portrait",
+  "categories": ["entertainment", "games", "kids"],
+  "screenshots": [
+    {
+      "src": "imeg/1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "form_factor": "wide"
+    }
+  ]
 }
